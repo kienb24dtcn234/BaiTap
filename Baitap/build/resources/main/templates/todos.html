@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách Ghi chú</title>
+</head>
+<body>
+<h1>Danh sách Ghi chú</h1>
+
+<a th:href="@{/todos/new}">Thêm mới ghi chú</a>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nội dung</th>
+        <th>Ngày hết hạn</th>
+        <th>Trạng thái</th>
+        <th>Ưu tiên</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="todo : ${todos}">
+        <td th:text="${todo.id}">1</td>
+        <td th:text="${todo.content}">Nội dung</td>
+        <td th:text="${todo.dueDate}">2026-04-25</td>
+        <td th:text="${todo.status}">NEW</td>
+        <td th:text="${todo.priority}">MEDIUM</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
