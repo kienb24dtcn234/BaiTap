@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nhập tên chủ sở hữu</title>
+</head>
+<body>
+<h1>Nhập tên chủ sở hữu</h1>
+
+<form th:action="@{/owner}" method="post">
+    <div>
+        <label>Tên chủ sở hữu:</label>
+        <input type="text" name="ownerName"/>
+    </div>
+    <div>
+        <button type="submit">Bắt đầu</button>
+    </div>
+</form>
+
+</body>
+</html>

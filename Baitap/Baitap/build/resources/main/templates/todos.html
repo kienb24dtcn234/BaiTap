@@ -1,23 +1,34 @@
-
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Danh sách Ghi chú</title>
+    <title th:text="#{title.todos}">Danh sách Ghi chú</title>
 </head>
 <body>
-<h1>Danh sách Ghi chú</h1>
+<h1 th:text="#{title.todos}">Danh sách Ghi chú</h1>
 
-<a th:href="@{/todos/new}">Thêm mới ghi chú</a>
+<p th:text="'Danh sách của: ' + ${ownerName}">Danh sách của: Tên</p>
+
+<div>
+    <a th:href="@{/?lang=vi}">Tiếng Việt</a> |
+    <a th:href="@{/?lang=en}">English</a>
+</div>
+
+<div th:if="${message}" style="color: green; margin-bottom: 10px;">
+    <span th:text="${message}"></span>
+</div>
+
+<a th:href="@{/todos/new}" th:text="#{button.add}">Thêm mới ghi chú</a>
 
 <table border="1" cellpadding="8" cellspacing="0">
     <thead>
     <tr>
-        <th>ID</th>
-        <th>Nội dung</th>
-        <th>Ngày hết hạn</th>
-        <th>Trạng thái</th>
-        <th>Ưu tiên</th>
+        <th th:text="#{column.id}">ID</th>
+        <th th:text="#{column.content}">Nội dung</th>
+        <th th:text="#{column.dueDate}">Ngày hết hạn</th>
+        <th th:text="#{column.status}">Trạng thái</th>
+        <th th:text="#{column.priority}">Ưu tiên</th>
+        <th th:text="#{column.actions}">Hành động</th>
     </tr>
     </thead>
     <tbody>
@@ -27,6 +38,15 @@
         <td th:text="${todo.dueDate}">2026-04-25</td>
         <td th:text="${todo.status}">NEW</td>
         <td th:text="${todo.priority}">MEDIUM</td>
+        <td>
+            <a th:href="@{/todos/edit/{id}(id=${todo.id})}"
+               th:text="#{button.edit}">Sửa</a>
+            <a th:href="@{/todos/delete/{id}(id=${todo.id})}"
+               th:text="#{button.delete}"
+               onclick="return confirm('Bạn có chắc muốn xóa task này không?');">
+                Xóa
+            </a>
+        </td>
     </tr>
     </tbody>
 </table>
